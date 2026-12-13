@@ -39,60 +39,8 @@ class InputPin {
 	}
 };
 
-class BidirectionalPin {
-public:
-	enum gpio_type { input_pin, output_pin };
-private:
-	uint pin_;
-	gpio_type type_;
-	bool state_;
-public:
-	explicit BidirectionalPin(uint pin) : pin_(pin) {
-		gpio_init(pin_);
-		gpio_set_dir(pin_, GPIO_IN);
-		type_ = input_pin;
-		state_ = 0;
-	}
-	void write(const bool high) {
-		if(type_ == output_pin) {
-			gpio_put(pin_, high);
-			state_ = high;
-		} else {
-			stop_all_operations();
-		}
-	}
-	bool get_state() const {
-		if(type_ == output_pin) {
-			return state_;
-		} else {
-			stop_all_operations();
-		}
-	}
-	bool read() const {
-		if(type_ == input_pin) {
-			return gpio_get(pin_);
-		} else {
-			stop_all_operations();
-		}
-	}
-	void set_type(const gpio_type type) {
-		if(type_ != type) {
-			if(type == output_pin) {
-				gpio_put(pin_, state_);
-				gpio_set_dir(pin_, GPIO_OUT);
-			} else {
-				gpio_set_dir(pin_, GPIO_IN);
-			}
-		}
-		type_ = type;
-	}
-	gpio_type get_type() const {
-		return type_;
-	}
-};
-
 void stop_all_operations() {
-	OutputPin led{25};
+	OutputPin led{2};
 	while(true) {
 		led.write(1);
 		sleep_ms(300);
