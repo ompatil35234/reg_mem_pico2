@@ -39,8 +39,8 @@ class InputPin {
 	}
 };
 
+OutputPin led{25};
 void stop_all_operations() {
-	OutputPin led{2};
 	while(true) {
 		led.write(1);
 		sleep_ms(300);
